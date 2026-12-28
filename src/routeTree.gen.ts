@@ -10,33 +10,197 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DepartmentsRouteImport } from './routes/departments'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PortalRouteImport } from './routes/portal'
+import { Route as TrackRouteImport } from './routes/track'
+import { Route as PortalIndexRouteImport } from './routes/portal.index'
+import { Route as PortalRoleRouteImport } from './routes/portal.$role'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
+import { Route as PortalRoleIndexRouteImport } from './routes/portal.$role.index'
+import { Route as PortalRoleSectionRouteImport } from './routes/portal.$role.$section'
+import { Route as PortalRoleGrievanceIdRouteImport } from './routes/portal.$role.grievance.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DepartmentsRoute = DepartmentsRouteImport.update({
+  id: '/departments',
+  path: '/departments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortalRoute = PortalRouteImport.update({
+  id: '/portal',
+  path: '/portal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrackRoute = TrackRouteImport.update({
+  id: '/track',
+  path: '/track',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortalIndexRoute = PortalIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalRoute,
+} as any)
+const PortalRoleRoute = PortalRoleRouteImport.update({
+  id: '/$role',
+  path: '/$role',
+  getParentRoute: () => PortalRoute,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortalRoleIndexRoute = PortalRoleIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalRoleRoute,
+} as any)
+const PortalRoleSectionRoute = PortalRoleSectionRouteImport.update({
+  id: '/$section',
+  path: '/$section',
+  getParentRoute: () => PortalRoleRoute,
+} as any)
+const PortalRoleGrievanceIdRoute = PortalRoleGrievanceIdRouteImport.update({
+  id: '/grievance/$id',
+  path: '/grievance/$id',
+  getParentRoute: () => PortalRoleRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/departments': typeof DepartmentsRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/login': typeof LoginRoute
+  '/portal': typeof PortalRouteWithChildren
+  '/track': typeof TrackRoute
+  '/portal/$role': typeof PortalRoleRouteWithChildren
+  '/portal/': typeof PortalIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/portal/$role/$section': typeof PortalRoleSectionRoute
+  '/portal/$role/': typeof PortalRoleIndexRoute
+  '/portal/$role/grievance/$id': typeof PortalRoleGrievanceIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/departments': typeof DepartmentsRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/login': typeof LoginRoute
+  '/track': typeof TrackRoute
+  '/portal': typeof PortalIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/portal/$role/$section': typeof PortalRoleSectionRoute
+  '/portal/$role': typeof PortalRoleIndexRoute
+  '/portal/$role/grievance/$id': typeof PortalRoleGrievanceIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/departments': typeof DepartmentsRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/login': typeof LoginRoute
+  '/portal': typeof PortalRouteWithChildren
+  '/track': typeof TrackRoute
+  '/portal/$role': typeof PortalRoleRouteWithChildren
+  '/portal/': typeof PortalIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/portal/$role/$section': typeof PortalRoleSectionRoute
+  '/portal/$role/': typeof PortalRoleIndexRoute
+  '/portal/$role/grievance/$id': typeof PortalRoleGrievanceIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/departments'
+    | '/how-it-works'
+    | '/login'
+    | '/portal'
+    | '/track'
+    | '/portal/$role'
+    | '/portal/'
+    | '/api/auth/$'
+    | '/portal/$role/$section'
+    | '/portal/$role/'
+    | '/portal/$role/grievance/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/departments'
+    | '/how-it-works'
+    | '/login'
+    | '/track'
+    | '/portal'
+    | '/api/auth/$'
+    | '/portal/$role/$section'
+    | '/portal/$role'
+    | '/portal/$role/grievance/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/departments'
+    | '/how-it-works'
+    | '/login'
+    | '/portal'
+    | '/track'
+    | '/portal/$role'
+    | '/portal/'
+    | '/api/auth/$'
+    | '/portal/$role/$section'
+    | '/portal/$role/'
+    | '/portal/$role/grievance/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  DepartmentsRoute: typeof DepartmentsRoute
+  HowItWorksRoute: typeof HowItWorksRoute
+  LoginRoute: typeof LoginRoute
+  PortalRoute: typeof PortalRouteWithChildren
+  TrackRoute: typeof TrackRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +212,139 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/departments': {
+      id: '/departments'
+      path: '/departments'
+      fullPath: '/departments'
+      preLoaderRoute: typeof DepartmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portal': {
+      id: '/portal'
+      path: '/portal'
+      fullPath: '/portal'
+      preLoaderRoute: typeof PortalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/track': {
+      id: '/track'
+      path: '/track'
+      fullPath: '/track'
+      preLoaderRoute: typeof TrackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portal/': {
+      id: '/portal/'
+      path: '/'
+      fullPath: '/portal/'
+      preLoaderRoute: typeof PortalIndexRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/portal/$role': {
+      id: '/portal/$role'
+      path: '/$role'
+      fullPath: '/portal/$role'
+      preLoaderRoute: typeof PortalRoleRouteImport
+      parentRoute: typeof PortalRoute
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portal/$role/': {
+      id: '/portal/$role/'
+      path: '/'
+      fullPath: '/portal/$role/'
+      preLoaderRoute: typeof PortalRoleIndexRouteImport
+      parentRoute: typeof PortalRoleRoute
+    }
+    '/portal/$role/$section': {
+      id: '/portal/$role/$section'
+      path: '/$section'
+      fullPath: '/portal/$role/$section'
+      preLoaderRoute: typeof PortalRoleSectionRouteImport
+      parentRoute: typeof PortalRoleRoute
+    }
+    '/portal/$role/grievance/$id': {
+      id: '/portal/$role/grievance/$id'
+      path: '/grievance/$id'
+      fullPath: '/portal/$role/grievance/$id'
+      preLoaderRoute: typeof PortalRoleGrievanceIdRouteImport
+      parentRoute: typeof PortalRoleRoute
+    }
   }
 }
 
+interface PortalRoleRouteChildren {
+  PortalRoleSectionRoute: typeof PortalRoleSectionRoute
+  PortalRoleIndexRoute: typeof PortalRoleIndexRoute
+  PortalRoleGrievanceIdRoute: typeof PortalRoleGrievanceIdRoute
+}
+
+const PortalRoleRouteChildren: PortalRoleRouteChildren = {
+  PortalRoleSectionRoute: PortalRoleSectionRoute,
+  PortalRoleIndexRoute: PortalRoleIndexRoute,
+  PortalRoleGrievanceIdRoute: PortalRoleGrievanceIdRoute,
+}
+
+const PortalRoleRouteWithChildren = PortalRoleRoute._addFileChildren(
+  PortalRoleRouteChildren,
+)
+
+interface PortalRouteChildren {
+  PortalRoleRoute: typeof PortalRoleRouteWithChildren
+  PortalIndexRoute: typeof PortalIndexRoute
+}
+
+const PortalRouteChildren: PortalRouteChildren = {
+  PortalRoleRoute: PortalRoleRouteWithChildren,
+  PortalIndexRoute: PortalIndexRoute,
+}
+
+const PortalRouteWithChildren =
+  PortalRoute._addFileChildren(PortalRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  DepartmentsRoute: DepartmentsRoute,
+  HowItWorksRoute: HowItWorksRoute,
+  LoginRoute: LoginRoute,
+  PortalRoute: PortalRouteWithChildren,
+  TrackRoute: TrackRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
