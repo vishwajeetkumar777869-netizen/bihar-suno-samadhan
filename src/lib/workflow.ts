@@ -71,7 +71,7 @@ const isClosed = (g: WorkflowGrievance) => g.stage === "closed";
 /** Returns why the actor may not perform the action, or null when it is allowed. */
 export function denial(actor: Actor, g: WorkflowGrievance, type: ActionType): string | null {
   const inDistrict = actor.kind !== "citizen" && actor.districtId === g.district_id;
-  const inDepartment = inDistrict && actor.kind !== "citizen" && actor.departmentId === g.department_id;
+  const inDepartment = inDistrict && actor.departmentId === g.department_id;
   const need = (ok: boolean, why: string) => (ok ? null : why);
 
   switch (type) {

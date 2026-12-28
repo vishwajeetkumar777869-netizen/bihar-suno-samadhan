@@ -1,6 +1,9 @@
 # Roadmap
-- [ ] Real sign-in and saved data (accounts, roles, complaints stored in Lovable Cloud)
-- [ ] Public site: home, about, departments, how it works, contact, track complaint
-- [ ] Citizen portal: submit complaint, history, feedback
-- [ ] Admin, DM, Head of Department and Officer dashboards
-- [ ] Complaint workflow, timeline, escalation, reports export
+- [x] Real sign-in and saved data: accounts, roles, tables, access rules, file storage
+- [x] Complaint workflow rules (tested) and server actions for every step
+- [x] Public site: home with Bihar map, about, departments, how it works, contact, track complaint, login
+- [x] Dashboard frame for all five roles: sidebar, search, notifications bell, dark mode
+- [ ] Dashboard screens (not built, paused when credits ran out): overview with charts, complaint lists, submit complaint form, complaint detail with timeline and actions, admin management of districts/departments/blocks/officials, reports export, notifications, profile
+- [ ] Check the whole site in a browser (not done)
+- [ ] Hindi / English language switch (not started)
+- [ ] Replace sample helpline number and email on the Contact page
