@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
-import { BiharMap, StatCard } from "@/components/common";
+import { BiharMap, StatCard, Wheel } from "@/components/common";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
@@ -72,8 +72,9 @@ function HomeBody({ initial }: { initial?: Awaited<ReturnType<NonNullable<typeof
 
   return (
     <SiteLayout>
-      <section className="hero-surface text-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
+      <section className="hero-surface relative overflow-hidden text-white">
+        <Wheel className="pointer-events-none absolute -left-40 -bottom-48 size-[34rem] text-white/7" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/85">
               <ShieldCheck className="size-3.5 text-saffron" /> Serving all 38 districts of Bihar
@@ -136,7 +137,7 @@ function HomeBody({ initial }: { initial?: Awaited<ReturnType<NonNullable<typeof
         </div>
       </section>
 
-      <section className="mx-auto -mt-6 max-w-7xl px-4 sm:px-6">
+      <section className="relative mx-auto -mt-6 max-w-7xl px-4 sm:px-6">
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
           <StatCard label="Total Complaints" value={n(stats?.total)} icon={ClipboardList} tone="royal" hint="All registered complaints" />
           <StatCard label="Resolved" value={n(stats?.resolved)} icon={CheckCircle2} tone="success" hint="Successfully resolved" />
@@ -149,7 +150,7 @@ function HomeBody({ initial }: { initial?: Awaited<ReturnType<NonNullable<typeof
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-royal">How it works</p>
-            <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">From complaint to resolution in four steps</h2>
+            <h2 className="gov-heading mt-2 text-2xl font-semibold sm:text-3xl">From complaint to resolution in four steps</h2>
           </div>
           <Button asChild variant="link" className="px-0 text-royal">
             <Link to="/how-it-works">
@@ -177,7 +178,7 @@ function HomeBody({ initial }: { initial?: Awaited<ReturnType<NonNullable<typeof
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-st-progress">Department directory</p>
-              <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">Which department handles your problem?</h2>
+              <h2 className="gov-heading mt-2 text-2xl font-semibold sm:text-3xl">Which department handles your problem?</h2>
             </div>
             <Button asChild variant="outline">
               <Link to="/departments">View all departments</Link>
@@ -201,7 +202,7 @@ function HomeBody({ initial }: { initial?: Awaited<ReturnType<NonNullable<typeof
       <section className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-st-resolved">Important information</p>
-          <h2 className="mt-2 text-2xl font-semibold">Before you register</h2>
+          <h2 className="gov-heading mt-2 text-2xl font-semibold">Before you register</h2>
           <ul className="mt-6 space-y-3">
             {[
               "Complaints can be registered online at any time, on any day.",
@@ -232,7 +233,7 @@ function HomeBody({ initial }: { initial?: Awaited<ReturnType<NonNullable<typeof
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-st-review">Frequently asked questions</p>
-          <h2 className="mt-2 text-2xl font-semibold">Common questions</h2>
+          <h2 className="gov-heading mt-2 text-2xl font-semibold">Common questions</h2>
           <Accordion type="single" collapsible className="mt-4">
             {FAQS.slice(0, 5).map((f) => (
               <AccordionItem key={f.q} value={f.q}>

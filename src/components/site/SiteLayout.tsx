@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { LayoutDashboard, Menu } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { SignIn } from "@/components/auth-controls";
-import { Logo, ThemeToggle } from "@/components/common";
+import { Logo, ThemeToggle, Wheel } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useSessionUser } from "@/lib/data";
@@ -35,31 +35,61 @@ function AccountButton({ className }: { className?: string }) {
   );
 }
 
+const TEXT_SIZES = [
+  { label: "A-", name: "Smaller text", size: "93.75%" },
+  { label: "A", name: "Normal text", size: "100%" },
+  { label: "A+", name: "Larger text", size: "112.5%" },
+] as const;
+
+function TextSize() {
+  const [size, setSize] = useState("100%");
+  useEffect(() => {
+    document.documentElement.style.fontSize = size;
+  }, [size]);
+  return (
+    <div className="flex items-center gap-0.5" role="group" aria-label="Text size">
+      {TEXT_SIZES.map((t) => (
+        <button
+          key={t.label}
+          type="button"
+          aria-label={t.name}
+          aria-pressed={size === t.size}
+          onClick={() => setSize(t.size)}
+          className="grid h-6 min-w-6 place-items-center rounded px-1 text-[11px] font-semibold text-navy-foreground/80 transition-colors hover:bg-navy-foreground/15 aria-pressed:bg-navy-foreground aria-pressed:text-navy"
+        >
+          {t.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const { user } = useSessionUser();
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <div className="tricolor h-1" />
-      <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur-sm">
-        <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:px-6">
+    <div className="page-surface flex min-h-screen flex-col">
+      <div className="tricolor h-1.5" />
+      <div className="bg-sidebar text-navy-foreground">
+        <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-1 text-xs sm:px-6">
+          <p className="truncate font-medium">
+            Government of Bihar <span className="mx-1.5 text-navy-foreground/40">|</span> बिहार सरकार
+          </p>
+          <div className="flex items-center gap-3">
+            <a href="#main-content" className="hidden text-navy-foreground/80 underline-offset-2 hover:underline sm:inline">
+              Skip to main content
+            </a>
+            <TextSize />
+            <ThemeToggle className="size-7 text-navy-foreground hover:bg-navy-foreground/15 hover:text-navy-foreground" />
+          </div>
+        </div>
+      </div>
+      <header className="sticky top-0 z-40 border-b bg-card lg:static">
+        <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:px-6 lg:py-4">
           <Link to="/" className="min-w-0" aria-label="Bihar Grievance Management System home">
-            <Logo />
+            <Logo size="lg" />
           </Link>
           <div className="flex items-center gap-1">
-            <nav className="hidden items-center lg:flex" aria-label="Main">
-              {NAV.map((n) => (
-                <Link
-                  key={n.to}
-                  to={n.to}
-                  activeOptions={{ exact: true }}
-                  className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-royal"
-                >
-                  {n.label}
-                </Link>
-              ))}
-            </nav>
-            <ThemeToggle />
             <AccountButton className="hidden sm:inline-flex" />
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
@@ -90,9 +120,24 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
+      <nav className="sticky top-0 z-40 hidden bg-navy text-navy-foreground shadow-card lg:block" aria-label="Main">
+        <div className="mx-auto flex max-w-7xl items-stretch px-6">
+          {NAV.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              activeOptions={{ exact: true }}
+              className="border-b-[3px] border-transparent px-4 py-3 text-sm font-medium text-navy-foreground/80 transition-colors hover:bg-navy-foreground/10 hover:text-navy-foreground data-[status=active]:border-saffron data-[status=active]:bg-navy-foreground/10 data-[status=active]:text-navy-foreground"
+            >
+              {n.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
 
-      <main className="flex-1">{children}</main>
+      <main id="main-content" className="flex-1">{children}</main>
 
+      <div className="tricolor h-1.5" />
       <footer className="bg-navy text-navy-foreground">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
@@ -137,8 +182,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
 export function PageHero({ eyebrow, title, text, children }: { eyebrow: string; title: string; text: string; children?: ReactNode }) {
   return (
-    <section className="hero-surface text-white">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+    <section className="hero-surface relative overflow-hidden text-white">
+      <Wheel className="pointer-events-none absolute -right-24 -top-24 size-[26rem] text-white/8" />
+      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-saffron">{eyebrow}</p>
         <h1 className="mt-3 max-w-3xl text-3xl font-semibold sm:text-4xl">{title}</h1>
         <p className="mt-4 max-w-2xl text-base text-white/75">{text}</p>

@@ -6,21 +6,48 @@ import { BIHAR_DISTRICT_SHAPES, BIHAR_MAP_VIEWBOX } from "@/lib/bihar-map";
 import { formatDateTime, isStatus, STATUS_CLASS, STATUS_VAR } from "@/lib/domain";
 import { cn } from "@/lib/utils";
 
-export function Logo({ className, compact = false, tone = "dark" }: { className?: string; compact?: boolean; tone?: "dark" | "light" }) {
+const EMBLEM_SPOKES = "M36.00 32.00L47.50 32.00M35.86 33.04L46.97 36.01M35.46 34.00L45.42 39.75M34.83 34.83L42.96 42.96M34.00 35.46L39.75 45.42M33.04 35.86L36.01 46.97M32.00 36.00L32.00 47.50M30.96 35.86L27.99 46.97M30.00 35.46L24.25 45.42M29.17 34.83L21.04 42.96M28.54 34.00L18.58 39.75M28.14 33.04L17.03 36.01M28.00 32.00L16.50 32.00M28.14 30.96L17.03 27.99M28.54 30.00L18.58 24.25M29.17 29.17L21.04 21.04M30.00 28.54L24.25 18.58M30.96 28.14L27.99 17.03M32.00 28.00L32.00 16.50M33.04 28.14L36.01 17.03M34.00 28.54L39.75 18.58M34.83 29.17L42.96 21.04M35.46 30.00L45.42 24.25M35.86 30.96L46.97 27.99";
+const EMBLEM_TOP = "M6.32 23.66A27 27 0 0 1 57.68 23.66";
+const EMBLEM_BOTTOM = "M57.68 40.34A27 27 0 0 1 6.32 40.34";
+const WHEEL_SPOKES = "M39.00 32.00L62.00 32.00M38.76 33.81L60.98 39.76M38.06 35.50L57.98 47.00M36.95 36.95L53.21 53.21M35.50 38.06L47.00 57.98M33.81 38.76L39.76 60.98M32.00 39.00L32.00 62.00M30.19 38.76L24.24 60.98M28.50 38.06L17.00 57.98M27.05 36.95L10.79 53.21M25.94 35.50L6.02 47.00M25.24 33.81L3.02 39.76M25.00 32.00L2.00 32.00M25.24 30.19L3.02 24.24M25.94 28.50L6.02 17.00M27.05 27.05L10.79 10.79M28.50 25.94L17.00 6.02M30.19 25.24L24.24 3.02M32.00 25.00L32.00 2.00M33.81 25.24L39.76 3.02M35.50 25.94L47.00 6.02M36.95 27.05L53.21 10.79M38.06 28.50L57.98 17.00M38.76 30.19L60.98 24.24";
+
+/** Large faint wheel used as a watermark behind banners. */
+export function Wheel({ className }: { className?: string }) {
   return (
-    <span className={cn("flex min-w-0 items-center gap-2.5", className)}>
-      <svg viewBox="0 0 64 64" className="size-9 shrink-0" aria-hidden="true">
-        <rect width="64" height="64" rx="14" className={tone === "light" ? "fill-white/12" : "fill-navy"} />
-        <path d="M32 12c9 6 14 13 14 21 0 8-6 14-14 14s-14-6-14-14c0-8 5-15 14-21z" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinejoin="round" />
-        <path d="M25.5 33.5l5 5 9-10" fill="none" className="stroke-saffron" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M32 47v6" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" />
-      </svg>
+    <svg viewBox="0 0 64 64" className={className} fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="32" cy="32" r="30.5" strokeWidth="1.6" />
+      <path d={WHEEL_SPOKES} strokeWidth="0.7" />
+      <circle cx="32" cy="32" r="7" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
+export function Emblem({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" className={cn("shrink-0", className)} aria-hidden="true">
+      <circle cx="32" cy="32" r="31.5" className="fill-navy-foreground" />
+      <path d={EMBLEM_TOP} fill="none" className="stroke-saffron" strokeWidth="5" strokeLinecap="round" />
+      <path d={EMBLEM_BOTTOM} fill="none" className="stroke-leaf" strokeWidth="5" strokeLinecap="round" />
+      <circle cx="32" cy="32" r="16.5" fill="none" className="stroke-navy" strokeWidth="2.6" />
+      <path d={EMBLEM_SPOKES} className="stroke-navy" strokeWidth="1.3" />
+      <circle cx="32" cy="32" r="4" className="fill-navy" />
+    </svg>
+  );
+}
+
+export function Logo({ className, compact = false, tone = "dark", size = "md" }: { className?: string; compact?: boolean; tone?: "dark" | "light"; size?: "md" | "lg" }) {
+  return (
+    <span className={cn("flex min-w-0 items-center gap-3", className)}>
+      <Emblem className={cn("rounded-full", size === "lg" ? "size-11 sm:size-14" : "size-10", tone === "dark" && "ring-1 ring-border")} />
       {!compact && (
         <span className="min-w-0 leading-tight">
-          <span className={cn("block truncate font-display text-[15px] font-semibold", tone === "light" ? "text-white" : "text-foreground")}>
+          <span className={cn("block truncate text-[11px] font-medium sm:text-xs", tone === "light" ? "text-navy-foreground/65" : "text-muted-foreground")}>
+            बिहार लोक शिकायत निवारण प्रणाली
+          </span>
+          <span className={cn("block truncate font-display font-semibold", size === "lg" ? "text-[15px] sm:text-xl" : "text-[15px]", tone === "light" ? "text-navy-foreground" : "text-foreground")}>
             Bihar Grievance Management System
           </span>
-          <span className={cn("block truncate text-[11px] uppercase tracking-[0.14em]", tone === "light" ? "text-white/60" : "text-muted-foreground")}>
+          <span className={cn("block truncate text-[10px] uppercase tracking-[0.14em] sm:text-[11px]", tone === "light" ? "text-navy-foreground/60" : "text-muted-foreground")}>
             Public Grievance Redressal Portal
           </span>
         </span>
