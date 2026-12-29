@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { publicDataQuery } from "@/lib/data";
 import { FAQS } from "@/lib/site-content";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(publicDataQuery),
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  return <HomeBody />;
+  return <HomeBody initial={Route.useLoaderData()} />;
 }
 
 const STEPS = [
@@ -41,8 +42,20 @@ const STEPS = [
   { icon: BadgeCheck, title: "Verified & closed", text: "The Head of Department and DM verify the work. You rate the resolution." },
 ];
 
-function HomeBody() {
-  const { data } = useQuery(publicDataQuery);
+/** Accent colours cycled across cards; listed in full so the build keeps them. */
+const ACCENTS = [
+  { icon: "bg-royal/12 text-royal", bar: "bg-royal", num: "text-royal/25", hover: "hover:border-royal/40" },
+  { icon: "bg-st-progress/16 text-st-progress", bar: "bg-st-progress", num: "text-st-progress/30", hover: "hover:border-st-progress/45" },
+  { icon: "bg-st-review/14 text-st-review", bar: "bg-st-review", num: "text-st-review/25", hover: "hover:border-st-review/40" },
+  { icon: "bg-st-resolved/14 text-st-resolved", bar: "bg-st-resolved", num: "text-st-resolved/30", hover: "hover:border-st-resolved/45" },
+  { icon: "bg-st-reopened/14 text-st-reopened", bar: "bg-st-reopened", num: "text-st-reopened/25", hover: "hover:border-st-reopened/40" },
+  { icon: "bg-teal/14 text-teal", bar: "bg-teal", num: "text-teal/30", hover: "hover:border-teal/45" },
+] as const;
+const accent = (i: number) => ACCENTS[i % ACCENTS.length] ?? ACCENTS[0];
+
+function HomeBody({ initial }: { initial?: Awaited<ReturnType<NonNullable<typeof publicDataQuery.queryFn>>> }) {
+  // The first render uses what the server already loaded, so figures do not flash.
+  const { data } = useQuery({ ...publicDataQuery, ...(initial ? { initialData: initial } : {}) });
   const navigate = useNavigate();
   const [code, setCode] = useState("");
   const [district, setDistrict] = useState<string | null>(null);
@@ -146,9 +159,10 @@ function HomeBody() {
         </div>
         <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="relative rounded-xl border bg-card p-5 shadow-card">
-              <span className="absolute right-4 top-4 font-display text-3xl font-semibold text-muted-foreground/25">0{i + 1}</span>
-              <span className="grid size-11 place-items-center rounded-lg bg-royal/10 text-royal">
+            <li key={s.title} className="relative overflow-hidden rounded-xl border bg-card p-5 shadow-card">
+              <span className={cn("absolute inset-x-0 top-0 h-1", accent(i).bar)} aria-hidden="true" />
+              <span className={cn("absolute right-4 top-4 font-display text-3xl font-semibold", accent(i).num)}>0{i + 1}</span>
+              <span className={cn("grid size-11 place-items-center rounded-lg", accent(i).icon)}>
                 <s.icon className="size-5" />
               </span>
               <h3 className="mt-4 text-base font-semibold">{s.title}</h3>
@@ -158,11 +172,11 @@ function HomeBody() {
         </ol>
       </section>
 
-      <section className="border-y bg-card">
+      <section className="tint-band border-y">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-royal">Department directory</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-st-progress">Department directory</p>
               <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">Which department handles your problem?</h2>
             </div>
             <Button asChild variant="outline">
@@ -170,9 +184,9 @@ function HomeBody() {
             </Button>
           </div>
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {(data?.departments ?? []).filter((d) => d.active).slice(0, 8).map((d) => (
-              <Link key={d.id} to="/departments" className="group rounded-xl border bg-background p-4 transition-shadow hover:shadow-lift">
-                <span className="grid size-10 place-items-center rounded-lg bg-navy text-navy-foreground">
+            {(data?.departments ?? []).filter((d) => d.active).slice(0, 8).map((d, i) => (
+              <Link key={d.id} to="/departments" className={cn("group rounded-xl border bg-card p-4 transition-[box-shadow,border-color] hover:shadow-lift", accent(i + 1).hover)}>
+                <span className={cn("grid size-10 place-items-center rounded-lg", accent(i + 1).icon)}>
                   <Building2 className="size-5" />
                 </span>
                 <h3 className="mt-3 text-sm font-semibold group-hover:text-royal">{d.name}</h3>
@@ -186,7 +200,7 @@ function HomeBody() {
 
       <section className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-royal">Important information</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-st-resolved">Important information</p>
           <h2 className="mt-2 text-2xl font-semibold">Before you register</h2>
           <ul className="mt-6 space-y-3">
             {[
@@ -194,14 +208,16 @@ function HomeBody() {
               "Save your Grievance ID — you need it to track status without signing in.",
               "Attach a clear photograph or PDF (up to 5 files, 5 MB each) to speed up action.",
               "If a complaint is not resolved by its deadline, it is automatically raised to a higher authority.",
-            ].map((t) => (
-              <li key={t} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-lg border bg-card p-3.5 text-sm">
-                <Info className="mt-0.5 size-4 text-royal" />
+            ].map((t, i) => (
+              <li key={t} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 rounded-lg border bg-card p-3.5 text-sm">
+                <span className={cn("grid size-7 place-items-center rounded-md", accent(i).icon)}>
+                  <Info className="size-4" />
+                </span>
                 <span>{t}</span>
               </li>
             ))}
           </ul>
-          <div className="mt-6 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-xl bg-navy p-5 text-navy-foreground">
+          <div className="mt-6 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-xl hero-surface p-5 text-navy-foreground">
             <span className="grid size-11 place-items-center rounded-full bg-white/10">
               <PhoneCall className="size-5 text-saffron" />
             </span>
@@ -215,7 +231,7 @@ function HomeBody() {
           </div>
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-royal">Frequently asked questions</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-st-review">Frequently asked questions</p>
           <h2 className="mt-2 text-2xl font-semibold">Common questions</h2>
           <Accordion type="single" collapsible className="mt-4">
             {FAQS.slice(0, 5).map((f) => (

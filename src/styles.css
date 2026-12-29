@@ -55,6 +55,7 @@
   --color-royal: var(--royal);
   --color-saffron: var(--saffron);
   --color-leaf: var(--leaf);
+  --color-teal: var(--teal);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-st-submitted: var(--st-submitted);
@@ -78,6 +79,13 @@
   --royal: oklch(0.488 0.217 264);
   --saffron: oklch(0.75 0.17 60);
   --leaf: oklch(0.56 0.15 150);
+  --teal: oklch(0.56 0.1 205);
+  /* District colours on the dark map panel */
+  --map-1: oklch(0.8 0.15 65);
+  --map-2: oklch(0.78 0.14 155);
+  --map-3: oklch(0.78 0.11 205);
+  --map-4: oklch(0.76 0.13 300);
+  --map-5: oklch(0.8 0.12 350);
   --success: oklch(0.6 0.16 150);
   --warning: oklch(0.72 0.16 70);
   --background: oklch(0.975 0.004 250);
@@ -143,6 +151,7 @@
   --input: oklch(1 0 0 / 16%);
   --ring: oklch(0.65 0.18 262);
   --royal: oklch(0.68 0.16 262);
+  --teal: oklch(0.77 0.1 200);
   --chart-1: oklch(0.66 0.17 262);
   --chart-2: oklch(0.7 0.15 150);
   --chart-3: oklch(0.78 0.15 75);
@@ -183,8 +192,19 @@
 @utility hero-surface {
   background:
     radial-gradient(900px 420px at 85% -10%, oklch(0.488 0.217 264 / 55%), transparent 60%),
-    radial-gradient(600px 300px at 0% 110%, oklch(0.75 0.17 60 / 16%), transparent 60%),
+    radial-gradient(640px 320px at 0% 110%, oklch(0.75 0.17 60 / 22%), transparent 60%),
+    radial-gradient(520px 280px at 100% 115%, oklch(0.56 0.15 150 / 30%), transparent 60%),
+    radial-gradient(420px 220px at 40% -20%, oklch(0.55 0.2 300 / 22%), transparent 65%),
     linear-gradient(160deg, oklch(0.235 0.055 254), oklch(0.3 0.08 258));
+}
+
+@utility tint-band {
+  background: linear-gradient(
+    120deg,
+    color-mix(in oklab, var(--saffron) 11%, var(--card)),
+    var(--card) 45%,
+    color-mix(in oklab, var(--leaf) 11%, var(--card))
+  );
 }
 
 @media print {

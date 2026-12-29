@@ -63,15 +63,23 @@ export function StatCard({
   hint?: string | undefined;
 }) {
   const tones = {
-    royal: "bg-royal/10 text-royal",
-    success: "bg-st-resolved/12 text-st-resolved",
-    warning: "bg-st-progress/14 text-st-progress",
-    danger: "bg-st-rejected/12 text-st-rejected",
+    royal: "bg-royal/12 text-royal",
+    success: "bg-st-resolved/14 text-st-resolved",
+    warning: "bg-st-progress/16 text-st-progress",
+    danger: "bg-st-rejected/14 text-st-rejected",
     navy: "bg-navy/10 text-navy dark:bg-white/10 dark:text-foreground",
-    purple: "bg-st-review/12 text-st-review",
+    purple: "bg-st-review/14 text-st-review",
+  } as const;
+  const frames = {
+    royal: "border-t-royal from-royal/10",
+    success: "border-t-st-resolved from-st-resolved/10",
+    warning: "border-t-st-progress from-st-progress/12",
+    danger: "border-t-st-rejected from-st-rejected/10",
+    navy: "border-t-navy from-navy/8",
+    purple: "border-t-st-review from-st-review/10",
   } as const;
   return (
-    <div className="rounded-xl border bg-card p-4 shadow-card sm:p-5">
+    <div className={cn("rounded-xl border border-t-[3px] bg-card bg-linear-to-br to-transparent to-60% p-4 shadow-card sm:p-5", frames[tone])}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
@@ -194,20 +202,22 @@ export function BiharMap({
   return (
     <div className={cn("relative", className)}>
       <svg viewBox={BIHAR_MAP_VIEWBOX} className="h-auto w-full" role="img" aria-label="Map of the 38 districts of Bihar">
-        {BIHAR_DISTRICT_SHAPES.map((s) => {
+        {BIHAR_DISTRICT_SHAPES.map((s, index) => {
           const v = values?.[s.id] ?? 0;
           const strength = values ? 0.12 + 0.78 * (v / max) : 0.22;
           const isActive = s.id === active;
           const fill =
             tone === "onDark"
-              ? `color-mix(in oklab, white ${Math.round((isActive ? 0.55 : strength * 0.45) * 100)}%, transparent)`
+              ? isActive
+                ? "oklch(1 0 0 / 92%)"
+                : `color-mix(in oklab, var(--map-${(index % 5) + 1}) ${Math.round((0.5 + strength * 0.5) * 100)}%, transparent)`
               : `color-mix(in oklab, var(--royal) ${Math.round((isActive ? 1 : strength) * 100)}%, var(--card))`;
           return (
             <path
               key={s.id}
               d={s.d}
               fill={fill}
-              stroke={tone === "onDark" ? "oklch(1 0 0 / 55%)" : "var(--card)"}
+              stroke={tone === "onDark" ? "var(--navy)" : "var(--card)"}
               strokeWidth={isActive ? 2 : 1}
               className={cn("transition-[fill] duration-150", onSelect && "cursor-pointer outline-hidden")}
               onMouseEnter={() => setHover(s.id)}
