@@ -6,6 +6,6 @@ export const Route = createFileRoute("/portal")({
   beforeLoad: ({ context }) => {
     if (!context.session) throw redirect({ to: "/login" });
   },
-  head: () => ({ meta: [{ title: "Dashboard — Bihar Grievance Management System" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Dashboard — Siwan Grievance Management System" }, { name: "robots", content: "noindex" }] }),
   component: () => <Outlet />,
 });

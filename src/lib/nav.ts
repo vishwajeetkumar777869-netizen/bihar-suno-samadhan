@@ -35,7 +35,7 @@ export const SECTIONS: Record<Role, Section[]> = {
   ],
   admin: [
     { key: "overview", label: "Overview", icon: LayoutDashboard, view: "overview" },
-    { key: "grievances", label: "All Grievances", icon: ClipboardList, view: "list", group: "Grievances", description: "Complaints from all 38 districts." },
+    { key: "grievances", label: "All Grievances", icon: ClipboardList, view: "list", group: "Grievances", description: "Complaints from across Siwan district." },
     { key: "new", label: "New Complaints", icon: Inbox, view: "list", group: "Grievances", filter: { stage: ["admin"] }, description: "Newly submitted complaints waiting to be forwarded to a District Magistrate." },
     { key: "escalations", label: "Escalation Management", icon: AlertTriangle, view: "list", group: "Grievances", filter: { escalations: true }, description: "Escalated complaints and complaints that have crossed their deadline." },
     { key: "districts", label: "District Management", icon: Map, view: "districts", group: "Management" },

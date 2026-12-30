@@ -16,10 +16,10 @@ export const Route = createFileRoute("/track")({
   validateSearch: z.object({ id: z.string().optional() }),
   head: () => ({
     meta: [
-      { title: "Track Your Complaint — Bihar Grievance Management System" },
+      { title: "Track Your Complaint — Siwan Grievance Management System" },
       { name: "description", content: "Enter your Grievance ID to see the current status and timeline of your complaint." },
       { property: "og:title", content: "Track your complaint" },
-      { property: "og:description", content: "Check the status of a grievance registered on the Bihar Grievance Management System." },
+      { property: "og:description", content: "Check the status of a grievance registered on the Siwan Grievance Management System." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

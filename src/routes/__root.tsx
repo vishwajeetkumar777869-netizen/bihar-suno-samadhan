@@ -20,7 +20,7 @@ import { lovable } from "@/integrations/lovable-client";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 const DESCRIPTION =
-  "Register a complaint with any Bihar government department, get a tracking ID and follow every step until it is resolved.";
+  "Register a complaint with any government department in Siwan district, get a tracking ID and follow every step until it is resolved.";
 const THEME_SCRIPT = `try{if(localStorage.getItem("bgms-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
 
 function NotFoundComponent() {
@@ -90,9 +90,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Bihar Grievance Management System" },
+      { title: "Siwan Grievance Management System" },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "Bihar Grievance Management System" },
+      { property: "og:title", content: "Siwan Grievance Management System" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

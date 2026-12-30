@@ -12,10 +12,10 @@ export const Route = createFileRoute("/departments")({
   loader: ({ context }) => context.queryClient.ensureQueryData(publicDataQuery),
   head: () => ({
     meta: [
-      { title: "Department Directory — Bihar Grievance Management System" },
-      { name: "description", content: "Find the Bihar government department that handles your complaint, the issues it covers and its resolution time." },
+      { title: "Department Directory — Siwan Grievance Management System" },
+      { name: "description", content: "Find the government department in Siwan district that handles your complaint, the issues it covers and its resolution time." },
       { property: "og:title", content: "Department Directory" },
-      { property: "og:description", content: "Departments, complaint categories and resolution times on the Bihar Grievance Management System." },
+      { property: "og:description", content: "Departments, complaint categories and resolution times on the Siwan Grievance Management System." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

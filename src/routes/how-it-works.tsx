@@ -7,7 +7,7 @@ import { FAQS, WORKFLOW_STEPS } from "@/lib/site-content";
 export const Route = createFileRoute("/how-it-works")({
   head: () => ({
     meta: [
-      { title: "How It Works — Bihar Grievance Management System" },
+      { title: "How It Works — Siwan Grievance Management System" },
       { name: "description", content: "The eight steps a complaint goes through, from registration to verified resolution and citizen feedback, plus common questions." },
       { property: "og:title", content: "How a complaint is handled" },
       { property: "og:description", content: "Step by step: citizen, administration, District Magistrate, Head of Department, officer, verification and feedback." },

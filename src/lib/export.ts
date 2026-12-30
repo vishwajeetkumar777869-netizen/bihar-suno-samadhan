@@ -30,7 +30,7 @@ export async function downloadPdfTable(opts: { filename: string; title: string; 
   doc.rect(0, 0, doc.internal.pageSize.getWidth(), 24, "F");
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(13);
-  doc.text("Bihar Grievance Management System", 14, 11);
+  doc.text("Siwan Grievance Management System", 14, 11);
   doc.setFontSize(10);
   doc.text(opts.title, 14, 18);
   doc.setTextColor(90, 100, 115);
@@ -68,7 +68,7 @@ export async function downloadAcknowledgement(g: {
   doc.rect(0, 0, w, 30, "F");
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(15);
-  doc.text("Bihar Grievance Management System", 14, 14);
+  doc.text("Siwan Grievance Management System", 14, 14);
   doc.setFontSize(10);
   doc.text("Complaint Acknowledgement", 14, 22);
   doc.setTextColor(31, 41, 55);

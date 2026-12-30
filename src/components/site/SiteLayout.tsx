@@ -73,7 +73,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <div className="bg-sidebar text-navy-foreground">
         <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-1 text-xs sm:px-6">
           <p className="truncate font-medium">
-            Government of Bihar <span className="mx-1.5 text-navy-foreground/40">|</span> बिहार सरकार
+            District Administration, Siwan <span className="mx-1.5 text-navy-foreground/40">|</span> जिला प्रशासन, सीवान
           </p>
           <div className="flex items-center gap-3">
             <a href="#main-content" className="hidden text-navy-foreground/80 underline-offset-2 hover:underline sm:inline">
@@ -86,7 +86,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       </div>
       <header className="sticky top-0 z-40 border-b bg-card lg:static">
         <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:px-6 lg:py-4">
-          <Link to="/" className="min-w-0" aria-label="Bihar Grievance Management System home">
+          <Link to="/" className="min-w-0" aria-label="Siwan Grievance Management System home">
             <Logo size="lg" />
           </Link>
           <div className="flex items-center gap-1">
@@ -143,7 +143,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <div>
             <Logo tone="light" />
             <p className="mt-4 max-w-sm text-sm text-white/70">
-              One place for citizens of all 38 districts to register a complaint with a government department and follow it until it is resolved.
+              One place for citizens of all 19 blocks of Siwan district to register a complaint with a government department and follow it until it is resolved.
             </p>
           </div>
           <div>
@@ -172,7 +172,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </div>
         <div className="border-t border-white/10">
           <p className="mx-auto max-w-7xl px-4 py-4 text-xs text-white/50 sm:px-6">
-            © {new Date().getFullYear()} Bihar Grievance Management System. District boundaries are shown for reference only.
+            © {new Date().getFullYear()} Siwan Grievance Management System. Block boundaries are shown for reference only.
           </p>
         </div>
       </footer>

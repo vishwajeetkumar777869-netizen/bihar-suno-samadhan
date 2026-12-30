@@ -11,10 +11,10 @@ export const Route = createFileRoute("/login")({
   validateSearch: z.object({ error: z.string().optional(), error_description: z.string().optional() }),
   head: () => ({
     meta: [
-      { title: "Login / Register — Bihar Grievance Management System" },
+      { title: "Login / Register — Siwan Grievance Management System" },
       { name: "description", content: "Sign in as a citizen or government official to register, track and manage grievances." },
       { property: "og:title", content: "Login / Register" },
-      { property: "og:description", content: "Sign in to the Bihar Grievance Management System." },
+      { property: "og:description", content: "Sign in to the Siwan Grievance Management System." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -48,7 +48,7 @@ function Login() {
             </li>
           </ul>
         </div>
-        <p className="text-xs text-white/50">Bihar Grievance Management System</p>
+        <p className="text-xs text-white/50">Siwan Grievance Management System</p>
       </aside>
       <main className="flex items-center justify-center bg-background px-4 py-12">
         <div className="w-full max-w-sm">

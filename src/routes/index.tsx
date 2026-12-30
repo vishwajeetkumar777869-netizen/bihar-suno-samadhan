@@ -19,10 +19,10 @@ export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(publicDataQuery),
   head: () => ({
     meta: [
-      { title: "Bihar Grievance Management System — Register and track complaints" },
-      { name: "description", content: "Register a complaint with any Bihar government department, get a unique Grievance ID and track it until it is resolved." },
-      { property: "og:title", content: "Bihar Grievance Management System" },
-      { property: "og:description", content: "Register a complaint, get a Grievance ID and track every step across all 38 districts of Bihar." },
+      { title: "Siwan Grievance Management System — Register and track complaints" },
+      { name: "description", content: "Register a complaint with any government department in Siwan district, get a unique Grievance ID and track it until it is resolved." },
+      { property: "og:title", content: "Siwan Grievance Management System" },
+      { property: "og:description", content: "Register a complaint, get a Grievance ID and track every step across all 19 blocks of Siwan district." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -37,7 +37,7 @@ function Home() {
 }
 
 const STEPS = [
-  { icon: FilePlus2, title: "Register", text: "Sign in, choose your district, block and department, describe the problem and attach a photo." },
+  { icon: FilePlus2, title: "Register", text: "Sign in, choose your block and department, describe the problem and attach a photo." },
   { icon: Send, title: "Routed", text: "The administration forwards it to your District Magistrate, who assigns the right department." },
   { icon: UserCheck, title: "Action", text: "A department officer works on it and uploads an Action Taken Report with proof." },
   { icon: BadgeCheck, title: "Verified & closed", text: "The Head of Department and DM verify the work. You rate the resolution." },
@@ -77,7 +77,7 @@ function HomeBody({ initial }: { initial?: Awaited<ReturnType<NonNullable<typeof
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/85">
-              <ShieldCheck className="size-3.5 text-saffron" /> Serving all 38 districts of Bihar
+              <ShieldCheck className="size-3.5 text-saffron" /> Serving all 19 blocks of Siwan district
             </p>
             <h1 className="mt-5 text-4xl font-semibold leading-tight sm:text-5xl">
               Your complaint, <span className="text-saffron">heard and resolved.</span>

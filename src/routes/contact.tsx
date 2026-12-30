@@ -8,10 +8,10 @@ import { HELPLINE } from "@/lib/site-content";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact and Helpline — Bihar Grievance Management System" },
+      { title: "Contact and Helpline — Siwan Grievance Management System" },
       { name: "description", content: "Grievance helpline number, email and timings for help with registering or tracking a complaint." },
       { property: "og:title", content: "Contact and Grievance Helpline" },
-      { property: "og:description", content: "Get help registering or tracking a complaint on the Bihar Grievance Management System." },
+      { property: "og:description", content: "Get help registering or tracking a complaint on the Siwan Grievance Management System." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

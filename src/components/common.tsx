@@ -42,10 +42,10 @@ export function Logo({ className, compact = false, tone = "dark", size = "md" }:
       {!compact && (
         <span className="min-w-0 leading-tight">
           <span className={cn("block truncate text-[11px] font-medium sm:text-xs", tone === "light" ? "text-navy-foreground/65" : "text-muted-foreground")}>
-            बिहार लोक शिकायत निवारण प्रणाली
+            सीवान लोक शिकायत निवारण प्रणाली
           </span>
           <span className={cn("block truncate font-display font-semibold", size === "lg" ? "text-[15px] sm:text-xl" : "text-[15px]", tone === "light" ? "text-navy-foreground" : "text-foreground")}>
-            Bihar Grievance Management System
+            Siwan Grievance Management System
           </span>
           <span className={cn("block truncate text-[10px] uppercase tracking-[0.14em] sm:text-[11px]", tone === "light" ? "text-navy-foreground/60" : "text-muted-foreground")}>
             Public Grievance Redressal Portal

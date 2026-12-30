@@ -81,7 +81,7 @@ function Sidebar({ role, me, onNavigate }: { role: Role; me: Me; onNavigate?: ()
     role === "citizen" || !o
       ? "Citizen Portal"
       : role === "admin"
-        ? "All 38 districts"
+        ? "Siwan district"
         : [ref.districtName(o.district_id), o.department_id ? ref.departmentName(o.department_id) : null].filter(Boolean).join(" · ");
   return (
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">

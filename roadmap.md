@@ -5,5 +5,6 @@
 - [x] Dashboard frame for all five roles: sidebar, search, notifications bell, dark mode
 - [ ] Dashboard screens (not built, paused when credits ran out): overview with charts, complaint lists, submit complaint form, complaint detail with timeline and actions, admin management of districts/departments/blocks/officials, reports export, notifications, profile
 - [ ] Check the whole site in a browser (not done)
+- [ ] Make the complaint form and dashboards Siwan-only (no district choice; other districts still exist in saved data and admin menus)
 - [ ] Hindi / English language switch (not started)
 - [ ] Replace sample helpline number and email on the Contact page
