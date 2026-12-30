@@ -5,13 +5,14 @@ import {
 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
-import { BiharMap, StatCard, Wheel } from "@/components/common";
+import { SiwanMap, StatCard, Wheel } from "@/components/common";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { publicDataQuery } from "@/lib/data";
 import { FAQS } from "@/lib/site-content";
+import { SIWAN_BLOCK_SHAPES } from "@/lib/siwan-map";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
@@ -58,11 +59,10 @@ function HomeBody({ initial }: { initial?: Awaited<ReturnType<NonNullable<typeof
   const { data } = useQuery({ ...publicDataQuery, ...(initial ? { initialData: initial } : {}) });
   const navigate = useNavigate();
   const [code, setCode] = useState("");
-  const [district, setDistrict] = useState<string | null>(null);
+  const [block, setBlock] = useState<string | null>(null);
   const stats = data?.stats;
-  const values = Object.fromEntries((stats?.byDistrict ?? []).map((d) => [d.id, d.total]));
-  const selected = district ? data?.districts.find((d) => d.id === district) : undefined;
-  const selectedStats = stats?.byDistrict.find((d) => d.id === district);
+  const selectedBlock = SIWAN_BLOCK_SHAPES.find((b) => b.id === block);
+  const siwanStats = stats?.byDistrict.find((d) => d.id === "SIW");
   const n = (v: number | undefined) => (v === undefined ? "—" : v.toLocaleString("en-IN"));
 
   const onTrack = (e: FormEvent) => {
@@ -117,21 +117,17 @@ function HomeBody({ initial }: { initial?: Awaited<ReturnType<NonNullable<typeof
           </div>
           <div className="rounded-2xl border border-white/12 bg-white/6 p-4 sm:p-6">
             <div className="flex items-baseline justify-between gap-3">
-              <p className="text-sm font-semibold">Complaints by district</p>
-              <p className="text-xs text-white/60">Select a district</p>
+              <p className="text-sm font-semibold">Siwan district map</p>
+              <p className="text-xs text-white/60">19 blocks</p>
             </div>
-            <BiharMap values={values} selected={district} onSelect={setDistrict} tone="onDark" className="mt-3" />
+            <SiwanMap selected={block} onSelect={setBlock} tone="onDark" className="mt-3" />
             <div className="mt-3 rounded-lg bg-white/10 px-4 py-3 text-sm">
-              {selected ? (
-                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-                  <span className="font-semibold">{selected.name}</span>
-                  <span className="text-white/75">
-                    {n(selectedStats?.total ?? 0)} registered · {n(selectedStats?.resolved ?? 0)} resolved
-                  </span>
-                </div>
-              ) : (
-                <span className="text-white/70">Click any district on the map to see its complaint figures.</span>
-              )}
+              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+                <span className="font-semibold">{selectedBlock ? `${selectedBlock.name} block` : "Siwan district"}</span>
+                <span className="text-white/75">
+                  Siwan: {n(siwanStats?.total ?? 0)} registered · {n(siwanStats?.resolved ?? 0)} resolved
+                </span>
+              </div>
             </div>
           </div>
         </div>

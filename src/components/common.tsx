@@ -2,7 +2,7 @@ import { type LucideIcon, Moon, Sun, CheckCircle2, Circle } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
-import { BIHAR_DISTRICT_SHAPES, BIHAR_MAP_VIEWBOX } from "@/lib/bihar-map";
+import { SIWAN_BLOCK_SHAPES, SIWAN_MAP_VIEWBOX } from "@/lib/siwan-map";
 import { formatDateTime, isStatus, STATUS_CLASS, STATUS_VAR } from "@/lib/domain";
 import { cn } from "@/lib/utils";
 
@@ -208,8 +208,8 @@ export function Timeline({ events }: { events: TimelineEvent[] }) {
   );
 }
 
-/** Bihar district map. Shade follows the value given for each district. */
-export function BiharMap({
+/** Siwan district map, one area per block. Shade follows the value given for each block. */
+export function SiwanMap({
   values,
   selected,
   onSelect,
@@ -225,11 +225,11 @@ export function BiharMap({
   const [hover, setHover] = useState<string | null>(null);
   const max = Math.max(1, ...Object.values(values ?? {}));
   const active = hover ?? selected ?? null;
-  const activeShape = BIHAR_DISTRICT_SHAPES.find((s) => s.id === active);
+  const activeShape = SIWAN_BLOCK_SHAPES.find((s) => s.id === active);
   return (
     <div className={cn("relative", className)}>
-      <svg viewBox={BIHAR_MAP_VIEWBOX} className="h-auto w-full" role="img" aria-label="Map of the 38 districts of Bihar">
-        {BIHAR_DISTRICT_SHAPES.map((s, index) => {
+      <svg viewBox={SIWAN_MAP_VIEWBOX} className="h-auto w-full" role="img" aria-label="Map of the 19 blocks of Siwan district">
+        {SIWAN_BLOCK_SHAPES.map((s) => {
           const v = values?.[s.id] ?? 0;
           const strength = values ? 0.12 + 0.78 * (v / max) : 0.22;
           const isActive = s.id === active;
@@ -237,7 +237,7 @@ export function BiharMap({
             tone === "onDark"
               ? isActive
                 ? "oklch(1 0 0 / 92%)"
-                : `color-mix(in oklab, var(--map-${(index % 5) + 1}) ${Math.round((0.5 + strength * 0.5) * 100)}%, transparent)`
+                : `color-mix(in oklab, var(--map-${s.c}) ${Math.round((0.5 + strength * 0.5) * 100)}%, transparent)`
               : `color-mix(in oklab, var(--royal) ${Math.round((isActive ? 1 : strength) * 100)}%, var(--card))`;
           return (
             <path
@@ -270,6 +270,23 @@ export function BiharMap({
             </path>
           );
         })}
+        {SIWAN_BLOCK_SHAPES.map((s) => (
+          <text
+            key={s.id}
+            x={s.cx}
+            y={s.cy}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            aria-hidden="true"
+            className="pointer-events-none select-none text-[13px] font-semibold"
+            fill={tone === "onDark" ? (s.id === active ? "var(--navy)" : "white") : "var(--foreground)"}
+            stroke={tone === "onDark" ? (s.id === active ? "white" : "var(--navy)") : "var(--card)"}
+            strokeWidth={3}
+            paintOrder="stroke"
+          >
+            {s.name}
+          </text>
+        ))}
       </svg>
       {activeShape && (
         <div
