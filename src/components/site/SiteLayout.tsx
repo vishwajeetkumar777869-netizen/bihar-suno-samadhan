@@ -1,3 +1,4 @@
+import { LanguageSwitch, useLanguage } from "@/lib/language";
 import { Link } from "@tanstack/react-router";
 import { LayoutDashboard, Menu } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
@@ -18,19 +19,19 @@ const NAV = [
 ] as const;
 
 function AccountButton({ className }: { className?: string }) {
+  const { t } = useLanguage();
   const { user } = useSessionUser();
   if (user) {
     return (
       <Button asChild variant="royal" {...(className ? { className } : {})}>
         <Link to="/portal">
-          <LayoutDashboard className="size-4" /> My Dashboard
-        </Link>
+          <LayoutDashboard className="size-4" /> {t("My Dashboard")}</Link>
       </Button>
     );
   }
   return (
     <Button asChild variant="royal" {...(className ? { className } : {})}>
-      <Link to="/login">Login / Register</Link>
+      <Link to="/login">{t("Login / Register")}</Link>
     </Button>
   );
 }
@@ -42,22 +43,23 @@ const TEXT_SIZES = [
 ] as const;
 
 function TextSize() {
+  const { t } = useLanguage();
   const [size, setSize] = useState("100%");
   useEffect(() => {
     document.documentElement.style.fontSize = size;
   }, [size]);
   return (
-    <div className="flex items-center gap-0.5" role="group" aria-label="Text size">
-      {TEXT_SIZES.map((t) => (
+    <div className="flex items-center gap-0.5" role="group" aria-label={t("Text size")}>
+      {TEXT_SIZES.map((item) => (
         <button
-          key={t.label}
+          key={item.label}
           type="button"
-          aria-label={t.name}
-          aria-pressed={size === t.size}
-          onClick={() => setSize(t.size)}
+          aria-label={t(item.name)}
+          aria-pressed={size === item.size}
+          onClick={() => setSize(item.size)}
           className="grid h-6 min-w-6 place-items-center rounded px-1 text-[11px] font-semibold text-navy-foreground/80 transition-colors hover:bg-navy-foreground/15 aria-pressed:bg-navy-foreground aria-pressed:text-navy"
         >
-          {t.label}
+          {item.label}
         </button>
       ))}
     </div>
@@ -65,20 +67,21 @@ function TextSize() {
 }
 
 export function SiteLayout({ children }: { children: ReactNode }) {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const { user } = useSessionUser();
   return (
     <div className="page-surface flex min-h-screen flex-col">
       <div className="tricolor h-1.5" />
       <div className="bg-sidebar text-navy-foreground">
-        <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-1 text-xs sm:px-6">
+        <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-4 py-1 text-xs sm:px-6">
           <p className="truncate font-medium">
-            District Administration, Siwan <span className="mx-1.5 text-navy-foreground/40">|</span> जिला प्रशासन, सीवान
+            {t("District Administration, Siwan ")}<span className="mx-1.5 text-navy-foreground/40">|</span> जिला प्रशासन, सीवान
           </p>
           <div className="flex items-center gap-3">
             <a href="#main-content" className="hidden text-navy-foreground/80 underline-offset-2 hover:underline sm:inline">
-              Skip to main content
-            </a>
+              {t("Skip to main content")}</a>
+            <LanguageSwitch />
             <TextSize />
             <ThemeToggle className="size-7 text-navy-foreground hover:bg-navy-foreground/15 hover:text-navy-foreground" />
           </div>
@@ -86,20 +89,20 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       </div>
       <header className="sticky top-0 z-40 border-b bg-card lg:static">
         <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:px-6 lg:py-4">
-          <Link to="/" className="min-w-0" aria-label="Siwan Grievance Management System home">
+          <Link to="/" className="min-w-0" aria-label={t("Siwan Grievance Management System home")}>
             <Logo size="lg" />
           </Link>
           <div className="flex items-center gap-1">
             <AccountButton className="hidden sm:inline-flex" />
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
+                <Button variant="ghost" size="icon" className="lg:hidden" aria-label={t("Open menu")}>
                   <Menu className="size-5" />
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="w-72">
-                <SheetTitle className="px-1">Menu</SheetTitle>
-                <nav className="mt-4 flex flex-col gap-1" aria-label="Mobile">
+                <SheetTitle className="px-1">{t("Menu")}</SheetTitle>
+                <nav className="mt-4 flex flex-col gap-1" aria-label={t("Mobile")}>
                   {NAV.map((n) => (
                     <Link
                       key={n.to}
@@ -108,7 +111,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                       onClick={() => setOpen(false)}
                       className="rounded-md px-3 py-2.5 text-sm font-medium text-foreground hover:bg-accent data-[status=active]:bg-accent data-[status=active]:text-royal"
                     >
-                      {n.label}
+                      {t(n.label)}
                     </Link>
                   ))}
                 </nav>
@@ -120,7 +123,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <nav className="sticky top-0 z-40 hidden bg-navy text-navy-foreground shadow-card lg:block" aria-label="Main">
+      <nav className="sticky top-0 z-40 hidden bg-navy text-navy-foreground shadow-card lg:block" aria-label={t("Main")}>
         <div className="mx-auto flex max-w-7xl items-stretch px-6">
           {NAV.map((n) => (
             <Link
@@ -129,7 +132,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               activeOptions={{ exact: true }}
               className="border-b-[3px] border-transparent px-4 py-3 text-sm font-medium text-navy-foreground/80 transition-colors hover:bg-navy-foreground/10 hover:text-navy-foreground data-[status=active]:border-saffron data-[status=active]:bg-navy-foreground/10 data-[status=active]:text-navy-foreground"
             >
-              {n.label}
+              {t(n.label)}
             </Link>
           ))}
         </div>
@@ -143,28 +146,27 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <div>
             <Logo tone="light" />
             <p className="mt-4 max-w-sm text-sm text-white/70">
-              One place for citizens of all 19 blocks of Siwan district to register a complaint with a government department and follow it until it is resolved.
-            </p>
+              {t("One place for citizens of all 19 blocks of Siwan district to register a complaint with a government department and follow it until it is resolved.")}</p>
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-white/50">Citizen services</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-white/50">{t("Citizen services")}</p>
             <ul className="mt-3 space-y-2 text-sm">
-              <li><Link to="/portal" className="text-white/80 hover:text-white">Register a complaint</Link></li>
-              <li><Link to="/track" className="text-white/80 hover:text-white">Track your complaint</Link></li>
-              <li><Link to="/departments" className="text-white/80 hover:text-white">Department directory</Link></li>
-              <li><Link to="/how-it-works" className="text-white/80 hover:text-white">How it works and FAQ</Link></li>
+              <li><Link to="/portal" className="text-white/80 hover:text-white">{t("Register a complaint")}</Link></li>
+              <li><Link to="/track" className="text-white/80 hover:text-white">{t("Track your complaint")}</Link></li>
+              <li><Link to="/departments" className="text-white/80 hover:text-white">{t("Department directory")}</Link></li>
+              <li><Link to="/how-it-works" className="text-white/80 hover:text-white">{t("How it works and FAQ")}</Link></li>
             </ul>
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-white/50">Portal</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-white/50">{t("Portal")}</p>
             <ul className="mt-3 space-y-2 text-sm">
-              <li><Link to="/about" className="text-white/80 hover:text-white">About the portal</Link></li>
-              <li><Link to="/contact" className="text-white/80 hover:text-white">Contact and helpline</Link></li>
+              <li><Link to="/about" className="text-white/80 hover:text-white">{t("About the portal")}</Link></li>
+              <li><Link to="/contact" className="text-white/80 hover:text-white">{t("Contact and helpline")}</Link></li>
               <li>
                 {user ? (
-                  <Link to="/portal" className="text-white/80 hover:text-white">My dashboard</Link>
+                  <Link to="/portal" className="text-white/80 hover:text-white">{t("My dashboard")}</Link>
                 ) : (
-                  <Link to="/login" className="text-white/80 hover:text-white">Official login</Link>
+                  <Link to="/login" className="text-white/80 hover:text-white">{t("Official login")}</Link>
                 )}
               </li>
             </ul>
@@ -172,8 +174,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </div>
         <div className="border-t border-white/10">
           <p className="mx-auto max-w-7xl px-4 py-4 text-xs text-white/50 sm:px-6">
-            © {new Date().getFullYear()} Siwan Grievance Management System. Block boundaries are shown for reference only.
-          </p>
+            © {new Date().getFullYear()} {t("Siwan Grievance Management System. Block boundaries are shown for reference only.")}</p>
         </div>
       </footer>
     </div>
@@ -181,13 +182,14 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 }
 
 export function PageHero({ eyebrow, title, text, children }: { eyebrow: string; title: string; text: string; children?: ReactNode }) {
+  const { t } = useLanguage();
   return (
     <section className="hero-surface relative overflow-hidden text-white">
       <Wheel className="pointer-events-none absolute -right-24 -top-24 size-[26rem] text-white/8" />
       <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-saffron">{eyebrow}</p>
-        <h1 className="mt-3 max-w-3xl text-3xl font-semibold sm:text-4xl">{title}</h1>
-        <p className="mt-4 max-w-2xl text-base text-white/75">{text}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-saffron">{t(eyebrow)}</p>
+        <h1 className="mt-3 max-w-3xl text-3xl font-semibold sm:text-4xl">{t(title)}</h1>
+        <p className="mt-4 max-w-2xl text-base text-white/75">{t(text)}</p>
         {children && <div className="mt-6">{children}</div>}
       </div>
     </section>
@@ -195,13 +197,14 @@ export function PageHero({ eyebrow, title, text, children }: { eyebrow: string; 
 }
 
 export function SignedOutCta() {
+  const { t } = useLanguage();
   const { user } = useSessionUser();
   if (user) {
     return (
       <Button asChild variant="saffron" size="lg">
-        <Link to="/portal">Go to my dashboard</Link>
+        <Link to="/portal">{t("Go to my dashboard")}</Link>
       </Button>
     );
   }
-  return <SignIn variant="saffron" size="lg">Sign in to register a complaint</SignIn>;
+  return <SignIn variant="saffron" size="lg">{t("Sign in to register a complaint")}</SignIn>;
 }

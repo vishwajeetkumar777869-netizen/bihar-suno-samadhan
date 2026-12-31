@@ -1,3 +1,4 @@
+import { useLanguage } from "@/lib/language";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Clock, FileSearch, Mail, PhoneCall } from "lucide-react";
 
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 function Contact() {
+  const { t } = useLanguage();
   const items = [
     { icon: PhoneCall, label: "Grievance Helpline (toll-free)", value: HELPLINE.phone, href: `tel:${HELPLINE.phone.replace(/[^0-9]/g, "")}` },
     { icon: Mail, label: "Email", value: HELPLINE.email, href: `mailto:${HELPLINE.email}` },
@@ -36,13 +38,13 @@ function Contact() {
                 <it.icon className="size-5" />
               </span>
               <div className="min-w-0">
-                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{it.label}</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t(it.label)}</p>
                 {it.href ? (
                   <a href={it.href} className="mt-0.5 block break-words text-base font-semibold text-foreground hover:text-royal">
-                    {it.value}
+                    {t(it.value)}
                   </a>
                 ) : (
-                  <p className="mt-0.5 text-base font-semibold">{it.value}</p>
+                  <p className="mt-0.5 text-base font-semibold">{t(it.value)}</p>
                 )}
               </div>
             </div>
@@ -50,10 +52,10 @@ function Contact() {
         </div>
         <div className="rounded-xl bg-navy p-6 text-navy-foreground">
           <FileSearch className="size-7 text-saffron" />
-          <h2 className="mt-4 text-xl font-semibold">Looking for an update?</h2>
-          <p className="mt-2 text-sm text-white/75">Enter your Grievance ID to see the current status and every step taken so far.</p>
+          <h2 className="mt-4 text-xl font-semibold">{t("Looking for an update?")}</h2>
+          <p className="mt-2 text-sm text-white/75">{t("Enter your Grievance ID to see the current status and every step taken so far.")}</p>
           <Button asChild variant="saffron" className="mt-5">
-            <Link to="/track">Track your complaint</Link>
+            <Link to="/track">{t("Track your complaint")}</Link>
           </Button>
         </div>
       </section>

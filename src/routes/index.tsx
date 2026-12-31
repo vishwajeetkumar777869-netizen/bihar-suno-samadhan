@@ -1,3 +1,4 @@
+import { useLanguage } from "@/lib/language";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
@@ -55,6 +56,7 @@ const ACCENTS = [
 const accent = (i: number) => ACCENTS[i % ACCENTS.length] ?? ACCENTS[0];
 
 function HomeBody({ initial }: { initial?: Awaited<ReturnType<NonNullable<typeof publicDataQuery.queryFn>>> }) {
+  const { t } = useLanguage();
   // The first render uses what the server already loaded, so figures do not flash.
   const { data } = useQuery({ ...publicDataQuery, ...(initial ? { initialData: initial } : {}) });
   const navigate = useNavigate();
@@ -77,56 +79,49 @@ function HomeBody({ initial }: { initial?: Awaited<ReturnType<NonNullable<typeof
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/85">
-              <ShieldCheck className="size-3.5 text-saffron" /> Serving all 19 blocks of Siwan district
-            </p>
+              <ShieldCheck className="size-3.5 text-saffron" /> {t("Serving all 19 blocks of Siwan district")}</p>
             <h1 className="mt-5 text-4xl font-semibold leading-tight sm:text-5xl">
-              Your complaint, <span className="text-saffron">heard and resolved.</span>
+              {t("Your complaint, ")}<span className="text-saffron">{t("heard and resolved.")}</span>
             </h1>
             <p className="mt-4 max-w-xl text-base text-white/75 sm:text-lg">
-              Register a grievance with any government department, receive a unique Grievance ID and follow every step — from your District Magistrate to the officer on the ground.
-            </p>
+              {t("Register a grievance with any government department, receive a unique Grievance ID and follow every step — from your District Magistrate to the officer on the ground.")}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button asChild variant="saffron" size="lg">
                 <Link to="/portal/$role/$section" params={{ role: "citizen", section: "new" }}>
-                  <FilePlus2 className="size-4" /> Register a Complaint
-                </Link>
+                  <FilePlus2 className="size-4" /> {t("Register a Complaint")}</Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="border-white/30 bg-white/5 text-white hover:bg-white/15 hover:text-white">
                 <Link to="/track">
-                  <FileSearch className="size-4" /> Track Your Complaint
-                </Link>
+                  <FileSearch className="size-4" /> {t("Track Your Complaint")}</Link>
               </Button>
             </div>
             <form onSubmit={onTrack} className="mt-8 max-w-md rounded-xl border border-white/15 bg-white/10 p-3 backdrop-blur-sm">
               <label htmlFor="hero-track" className="px-1 text-xs font-medium text-white/70">
-                Check complaint status
-              </label>
+                {t("Check complaint status")}</label>
               <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto] gap-2">
                 <Input
                   id="hero-track"
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
-                  placeholder="e.g. BGR-2026-SIW-001001"
+                  placeholder={t("e.g. BGR-2026-SIW-001001")}
                   className="border-white/20 bg-white/95 text-navy placeholder:text-navy/45"
                 />
                 <Button type="submit" variant="royal">
-                  <Search className="size-4" /> Track
-                </Button>
+                  <Search className="size-4" /> {t("Track")}</Button>
               </div>
             </form>
           </div>
           <div className="rounded-2xl border border-white/12 bg-white/6 p-4 sm:p-6">
             <div className="flex items-baseline justify-between gap-3">
-              <p className="text-sm font-semibold">Siwan district map</p>
-              <p className="text-xs text-white/60">19 blocks</p>
+              <p className="text-sm font-semibold">{t("Siwan district map")}</p>
+              <p className="text-xs text-white/60">{t("19 blocks")}</p>
             </div>
             <SiwanMap selected={block} onSelect={setBlock} tone="onDark" className="mt-3" />
             <div className="mt-3 rounded-lg bg-white/10 px-4 py-3 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-                <span className="font-semibold">{selectedBlock ? `${selectedBlock.name} block` : "Siwan district"}</span>
+                <span className="font-semibold">{selectedBlock ? `${t(selectedBlock.name)} ${t("block")}` : t("Siwan district")}</span>
                 <span className="text-white/75">
-                  Siwan: {n(siwanStats?.total ?? 0)} registered · {n(siwanStats?.resolved ?? 0)} resolved
-                </span>
+                  {t("Siwan: ")}{n(siwanStats?.total ?? 0)} {t("registered · ")}{n(siwanStats?.resolved ?? 0)} {t("resolved")}</span>
               </div>
             </div>
           </div>
@@ -145,12 +140,12 @@ function HomeBody({ initial }: { initial?: Awaited<ReturnType<NonNullable<typeof
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-royal">How it works</p>
-            <h2 className="gov-heading mt-2 text-2xl font-semibold sm:text-3xl">From complaint to resolution in four steps</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-royal">{t("How it works")}</p>
+            <h2 className="gov-heading mt-2 text-2xl font-semibold sm:text-3xl">{t("From complaint to resolution in four steps")}</h2>
           </div>
           <Button asChild variant="link" className="px-0 text-royal">
             <Link to="/how-it-works">
-              See the full process <ArrowRight className="size-4" />
+              {t("See the full process ")}<ArrowRight className="size-4" />
             </Link>
           </Button>
         </div>
@@ -162,8 +157,8 @@ function HomeBody({ initial }: { initial?: Awaited<ReturnType<NonNullable<typeof
               <span className={cn("grid size-11 place-items-center rounded-lg", accent(i).icon)}>
                 <s.icon className="size-5" />
               </span>
-              <h3 className="mt-4 text-base font-semibold">{s.title}</h3>
-              <p className="mt-1.5 text-sm text-muted-foreground">{s.text}</p>
+              <h3 className="mt-4 text-base font-semibold">{t(s.title)}</h3>
+              <p className="mt-1.5 text-sm text-muted-foreground">{t(s.text)}</p>
             </li>
           ))}
         </ol>
@@ -173,11 +168,11 @@ function HomeBody({ initial }: { initial?: Awaited<ReturnType<NonNullable<typeof
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-st-progress">Department directory</p>
-              <h2 className="gov-heading mt-2 text-2xl font-semibold sm:text-3xl">Which department handles your problem?</h2>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-st-progress">{t("Department directory")}</p>
+              <h2 className="gov-heading mt-2 text-2xl font-semibold sm:text-3xl">{t("Which department handles your problem?")}</h2>
             </div>
             <Button asChild variant="outline">
-              <Link to="/departments">View all departments</Link>
+              <Link to="/departments">{t("View all departments")}</Link>
             </Button>
           </div>
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -186,9 +181,9 @@ function HomeBody({ initial }: { initial?: Awaited<ReturnType<NonNullable<typeof
                 <span className={cn("grid size-10 place-items-center rounded-lg", accent(i + 1).icon)}>
                   <Building2 className="size-5" />
                 </span>
-                <h3 className="mt-3 text-sm font-semibold group-hover:text-royal">{d.name}</h3>
-                <p className="mt-1 text-xs text-muted-foreground">{d.description}</p>
-                <p className="mt-3 text-xs font-medium text-muted-foreground">Resolution within {d.sla_days} days</p>
+                <h3 className="mt-3 text-sm font-semibold group-hover:text-royal">{t(d.name)}</h3>
+                <p className="mt-1 text-xs text-muted-foreground">{t(d.description)}</p>
+                <p className="mt-3 text-xs font-medium text-muted-foreground">{t("Resolution within ")}{d.sla_days} {t("days")}</p>
               </Link>
             ))}
           </div>
@@ -197,20 +192,20 @@ function HomeBody({ initial }: { initial?: Awaited<ReturnType<NonNullable<typeof
 
       <section className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-st-resolved">Important information</p>
-          <h2 className="gov-heading mt-2 text-2xl font-semibold">Before you register</h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-st-resolved">{t("Important information")}</p>
+          <h2 className="gov-heading mt-2 text-2xl font-semibold">{t("Before you register")}</h2>
           <ul className="mt-6 space-y-3">
             {[
               "Complaints can be registered online at any time, on any day.",
               "Save your Grievance ID — you need it to track status without signing in.",
               "Attach a clear photograph or PDF (up to 5 files, 5 MB each) to speed up action.",
               "If a complaint is not resolved by its deadline, it is automatically raised to a higher authority.",
-            ].map((t, i) => (
-              <li key={t} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 rounded-lg border bg-card p-3.5 text-sm">
+            ].map((tip, i) => (
+              <li key={tip} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 rounded-lg border bg-card p-3.5 text-sm">
                 <span className={cn("grid size-7 place-items-center rounded-md", accent(i).icon)}>
                   <Info className="size-4" />
                 </span>
-                <span>{t}</span>
+                <span>{t(tip)}</span>
               </li>
             ))}
           </ul>
@@ -219,22 +214,22 @@ function HomeBody({ initial }: { initial?: Awaited<ReturnType<NonNullable<typeof
               <PhoneCall className="size-5 text-saffron" />
             </span>
             <div className="min-w-0">
-              <p className="text-sm font-semibold">Grievance Helpline</p>
-              <p className="text-sm text-white/70">Need help filing a complaint? See helpline timings and contact details.</p>
+              <p className="text-sm font-semibold">{t("Grievance Helpline")}</p>
+              <p className="text-sm text-white/70">{t("Need help filing a complaint? See helpline timings and contact details.")}</p>
               <Link to="/contact" className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-saffron hover:underline">
-                Contact us <ArrowRight className="size-3.5" />
+                {t("Contact us ")}<ArrowRight className="size-3.5" />
               </Link>
             </div>
           </div>
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-st-review">Frequently asked questions</p>
-          <h2 className="gov-heading mt-2 text-2xl font-semibold">Common questions</h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-st-review">{t("Frequently asked questions")}</p>
+          <h2 className="gov-heading mt-2 text-2xl font-semibold">{t("Common questions")}</h2>
           <Accordion type="single" collapsible className="mt-4">
             {FAQS.slice(0, 5).map((f) => (
               <AccordionItem key={f.q} value={f.q}>
-                <AccordionTrigger className="text-left text-sm font-medium">{f.q}</AccordionTrigger>
-                <AccordionContent className="text-sm text-muted-foreground">{f.a}</AccordionContent>
+                <AccordionTrigger className="text-left text-sm font-medium">{t(f.q)}</AccordionTrigger>
+                <AccordionContent className="text-sm text-muted-foreground">{t(f.a)}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>

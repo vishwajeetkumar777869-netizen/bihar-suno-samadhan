@@ -1,3 +1,4 @@
+import { LanguageProvider } from "@/lib/language";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -117,7 +118,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="hi" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -136,8 +137,10 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <AuthSessionProvider client={lovable.auth} session={session}>
-        <Outlet />
-        <Toaster richColors position="top-right" />
+        <LanguageProvider>
+          <Outlet />
+          <Toaster richColors position="top-right" />
+        </LanguageProvider>
       </AuthSessionProvider>
     </QueryClientProvider>
   );

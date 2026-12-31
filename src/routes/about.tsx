@@ -1,3 +1,4 @@
+import { useLanguage } from "@/lib/language";
 import { createFileRoute } from "@tanstack/react-router";
 import { BarChart3, Eye, Layers, ShieldCheck, Timer, Users } from "lucide-react";
 
@@ -27,6 +28,7 @@ const POINTS = [
 ];
 
 function About() {
+  const { t } = useLanguage();
   return (
     <SiteLayout>
       <PageHero
@@ -43,8 +45,8 @@ function About() {
               <span className="grid size-11 place-items-center rounded-lg bg-royal/10 text-royal">
                 <p.icon className="size-5" />
               </span>
-              <h2 className="mt-4 text-base font-semibold">{p.title}</h2>
-              <p className="mt-1.5 text-sm text-muted-foreground">{p.text}</p>
+              <h2 className="mt-4 text-base font-semibold">{t(p.title)}</h2>
+              <p className="mt-1.5 text-sm text-muted-foreground">{t(p.text)}</p>
             </div>
           ))}
         </div>

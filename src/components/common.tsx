@@ -1,3 +1,4 @@
+import { useLanguage } from "@/lib/language";
 import { type LucideIcon, Moon, Sun, CheckCircle2, Circle } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 
@@ -36,6 +37,7 @@ export function Emblem({ className }: { className?: string }) {
 }
 
 export function Logo({ className, compact = false, tone = "dark", size = "md" }: { className?: string; compact?: boolean; tone?: "dark" | "light"; size?: "md" | "lg" }) {
+  const { t } = useLanguage();
   return (
     <span className={cn("flex min-w-0 items-center gap-3", className)}>
       <Emblem className={cn("rounded-full", size === "lg" ? "size-11 sm:size-14" : "size-10", tone === "dark" && "ring-1 ring-border")} />
@@ -45,11 +47,9 @@ export function Logo({ className, compact = false, tone = "dark", size = "md" }:
             सीवान लोक शिकायत निवारण प्रणाली
           </span>
           <span className={cn("block truncate font-display font-semibold", size === "lg" ? "text-[15px] sm:text-xl" : "text-[15px]", tone === "light" ? "text-navy-foreground" : "text-foreground")}>
-            Siwan Grievance Management System
-          </span>
+            {t("Siwan Grievance Management System")}</span>
           <span className={cn("block truncate text-[10px] uppercase tracking-[0.14em] sm:text-[11px]", tone === "light" ? "text-navy-foreground/60" : "text-muted-foreground")}>
-            Public Grievance Redressal Portal
-          </span>
+            {t("Public Grievance Redressal Portal")}</span>
         </span>
       )}
     </span>
@@ -57,11 +57,12 @@ export function Logo({ className, compact = false, tone = "dark", size = "md" }:
 }
 
 export function StatusBadge({ status, className }: { status: string; className?: string }) {
+  const { t } = useLanguage();
   const cls = isStatus(status) ? STATUS_CLASS[status] : "bg-muted text-muted-foreground border-border";
   return (
     <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium", cls, className)}>
       <span className="size-1.5 rounded-full bg-current" />
-      {status}
+      {t(status)}
     </span>
   );
 }
@@ -73,7 +74,8 @@ const PRIORITY_CLASS: Record<string, string> = {
   Critical: "text-st-rejected",
 };
 export function PriorityTag({ priority }: { priority: string }) {
-  return <span className={cn("text-xs font-semibold", PRIORITY_CLASS[priority] ?? "text-muted-foreground")}>{priority}</span>;
+  const { t } = useLanguage();
+  return <span className={cn("text-xs font-semibold", PRIORITY_CLASS[priority] ?? "text-muted-foreground")}>{t(priority)}</span>;
 }
 
 export function StatCard({
@@ -89,6 +91,7 @@ export function StatCard({
   tone?: "royal" | "success" | "warning" | "danger" | "navy" | "purple";
   hint?: string | undefined;
 }) {
+  const { t } = useLanguage();
   const tones = {
     royal: "bg-royal/12 text-royal",
     success: "bg-st-resolved/14 text-st-resolved",
@@ -109,26 +112,27 @@ export function StatCard({
     <div className={cn("rounded-xl border border-t-[3px] bg-card bg-linear-to-br to-transparent to-60% p-4 shadow-card sm:p-5", frames[tone])}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
+          <p className="truncate text-xs font-medium uppercase tracking-wide text-muted-foreground">{t(label)}</p>
           <p className="mt-2 font-display text-2xl font-semibold tabular-nums text-foreground sm:text-3xl">{value}</p>
         </div>
         <span className={cn("grid size-10 shrink-0 place-items-center rounded-lg", tones[tone])}>
           <Icon className="size-5" />
         </span>
       </div>
-      {hint && <p className="mt-2 truncate text-xs text-muted-foreground">{hint}</p>}
+      {hint && <p className="mt-2 truncate text-xs text-muted-foreground">{t(hint)}</p>}
     </div>
   );
 }
 
 export function Panel({ title, description, action, children, className }: { title?: string; description?: string | undefined; action?: ReactNode; children: ReactNode; className?: string }) {
+  const { t } = useLanguage();
   return (
     <section className={cn("rounded-xl border bg-card shadow-card", className)}>
       {(title || action) && (
         <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b px-4 py-3 sm:px-5">
           <div className="min-w-0">
-            {title && <h2 className="truncate text-sm font-semibold text-foreground">{title}</h2>}
-            {description && <p className="truncate text-xs text-muted-foreground">{description}</p>}
+            {title && <h2 className="truncate text-sm font-semibold text-foreground">{t(title)}</h2>}
+            {description && <p className="truncate text-xs text-muted-foreground">{t(description)}</p>}
           </div>
           {action}
         </header>
@@ -139,36 +143,38 @@ export function Panel({ title, description, action, children, className }: { tit
 }
 
 export function EmptyState({ icon: Icon, title, text, action }: { icon: LucideIcon; title: string; text?: string; action?: ReactNode }) {
+  const { t } = useLanguage();
   return (
     <div className="flex flex-col items-center px-4 py-12 text-center">
       <span className="grid size-12 place-items-center rounded-full bg-muted text-muted-foreground">
         <Icon className="size-6" />
       </span>
-      <p className="mt-3 text-sm font-semibold text-foreground">{title}</p>
-      {text && <p className="mt-1 max-w-sm text-sm text-muted-foreground">{text}</p>}
+      <p className="mt-3 text-sm font-semibold text-foreground">{t(title)}</p>
+      {text && <p className="mt-1 max-w-sm text-sm text-muted-foreground">{t(text)}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
   );
 }
 
 export function LoadingBlock({ label = "Loading…" }: { label?: string }) {
+  const { t } = useLanguage();
   return (
     <div role="status" className="flex items-center justify-center gap-3 py-16 text-sm text-muted-foreground">
       <span className="size-4 animate-spin rounded-full border-2 border-muted-foreground/30 border-t-royal" />
-      {label}
+      {t(label)}
     </div>
   );
 }
 
 export function ErrorBlock({ message, onRetry }: { message: string; onRetry?: () => void }) {
+  const { t } = useLanguage();
   return (
     <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-6 text-center text-sm text-destructive">
-      {message}
+      {t(message)}
       {onRetry && (
         <div className="mt-3">
           <Button size="sm" variant="outline" onClick={onRetry}>
-            Try again
-          </Button>
+            {t("Try again")}</Button>
         </div>
       )}
     </div>
@@ -178,7 +184,8 @@ export function ErrorBlock({ message, onRetry }: { message: string; onRetry?: ()
 export type TimelineEvent = { status: string; title: string; created_at: string; note?: string; actor_name?: string; actor_role?: string };
 
 export function Timeline({ events }: { events: TimelineEvent[] }) {
-  if (!events.length) return <p className="text-sm text-muted-foreground">No activity recorded yet.</p>;
+  const { t } = useLanguage();
+  if (!events.length) return <p className="text-sm text-muted-foreground">{t("No activity recorded yet.")}</p>;
   return (
     <ol className="relative space-y-5">
       {events.map((e, i) => {
@@ -192,7 +199,7 @@ export function Timeline({ events }: { events: TimelineEvent[] }) {
             </span>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <p className="text-sm font-semibold text-foreground">{e.title}</p>
+                <p className="text-sm font-semibold text-foreground">{t(e.title)}</p>
                 <StatusBadge status={e.status} className="px-2 py-0 text-[11px]" />
               </div>
               {e.note && <p className="mt-1 whitespace-pre-wrap break-words text-sm text-muted-foreground">{e.note}</p>}
@@ -222,13 +229,14 @@ export function SiwanMap({
   tone?: "light" | "onDark";
   className?: string;
 }) {
+  const { t } = useLanguage();
   const [hover, setHover] = useState<string | null>(null);
   const max = Math.max(1, ...Object.values(values ?? {}));
   const active = hover ?? selected ?? null;
   const activeShape = SIWAN_BLOCK_SHAPES.find((s) => s.id === active);
   return (
     <div className={cn("relative", className)}>
-      <svg viewBox={SIWAN_MAP_VIEWBOX} className="h-auto w-full" role="img" aria-label="Map of the 19 blocks of Siwan district">
+      <svg viewBox={SIWAN_MAP_VIEWBOX} className="h-auto w-full" role="img" aria-label={t("Map of the 19 blocks of Siwan district")}>
         {SIWAN_BLOCK_SHAPES.map((s) => {
           const v = values?.[s.id] ?? 0;
           const strength = values ? 0.12 + 0.78 * (v / max) : 0.22;
@@ -253,7 +261,7 @@ export function SiwanMap({
                 ? {
                     role: "button",
                     tabIndex: 0,
-                    "aria-label": `${s.name}${values ? `: ${v} complaints` : ""}`,
+                    "aria-label": `${t(s.name)}${values ? `: ${v} ${t("Complaints")}` : ""}`,
                     onClick: () => onSelect(s.id),
                     onFocus: () => setHover(s.id),
                     onBlur: () => setHover(null),
@@ -266,7 +274,7 @@ export function SiwanMap({
                   }
                 : {})}
             >
-              <title>{`${s.name}${values ? `: ${v}` : ""}`}</title>
+              <title>{`${t(s.name)}${values ? `: ${v}` : ""}`}</title>
             </path>
           );
         })}
@@ -284,7 +292,7 @@ export function SiwanMap({
             strokeWidth={3}
             paintOrder="stroke"
           >
-            {s.name}
+            {t(s.name)}
           </text>
         ))}
       </svg>
@@ -295,7 +303,7 @@ export function SiwanMap({
             tone === "onDark" ? "bg-white/15 text-white backdrop-blur-sm" : "border bg-card text-foreground",
           )}
         >
-          {activeShape.name}
+          {t(activeShape.name)}
           {values && <span className="ml-1.5 tabular-nums opacity-70">{values[activeShape.id] ?? 0}</span>}
         </div>
       )}
@@ -304,6 +312,7 @@ export function SiwanMap({
 }
 
 export function ThemeToggle({ className }: { className?: string }) {
+  const { t } = useLanguage();
   const [dark, setDark] = useState(false);
   useEffect(() => setDark(document.documentElement.classList.contains("dark")), []);
   const toggle = () => {
@@ -317,7 +326,7 @@ export function ThemeToggle({ className }: { className?: string }) {
     }
   };
   return (
-    <Button variant="ghost" size="icon" onClick={toggle} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} className={className}>
+    <Button variant="ghost" size="icon" onClick={toggle} aria-label={t(dark ? "Switch to light mode" : "Switch to dark mode")} className={className}>
       {dark ? <Sun className="size-4.5" /> : <Moon className="size-4.5" />}
     </Button>
   );

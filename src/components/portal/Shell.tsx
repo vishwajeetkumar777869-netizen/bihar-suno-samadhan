@@ -1,3 +1,4 @@
+import { LanguageSwitch, useLanguage } from "@/lib/language";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useMatches, useNavigate } from "@tanstack/react-router";
 import { Bell, ChevronRight, Home, LogOut, Menu, Search, ShieldAlert, UserRound } from "lucide-react";
@@ -41,6 +42,7 @@ function actorFor(role: Role, me: Me): Actor {
 }
 
 function SidebarNav({ role, onNavigate }: { role: Role; onNavigate?: () => void }) {
+  const { t } = useLanguage();
   const groups: { name: string; items: (typeof SECTIONS)[Role] }[] = [];
   for (const s of SECTIONS[role]) {
     const name = s.group ?? "";
@@ -49,10 +51,10 @@ function SidebarNav({ role, onNavigate }: { role: Role; onNavigate?: () => void 
     else groups.push({ name, items: [s] });
   }
   return (
-    <nav className="flex-1 space-y-4 overflow-y-auto px-3 py-4" aria-label="Dashboard">
+    <nav className="flex-1 space-y-4 overflow-y-auto px-3 py-4" aria-label={t("Dashboard")}>
       {groups.map((g) => (
         <div key={g.name || "main"}>
-          {g.name && <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-sidebar-foreground/45">{g.name}</p>}
+          {g.name && <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-sidebar-foreground/45">{t(g.name)}</p>}
           <ul className="space-y-0.5">
             {g.items.map((s) => (
               <li key={s.key}>
@@ -63,7 +65,7 @@ function SidebarNav({ role, onNavigate }: { role: Role; onNavigate?: () => void 
                   className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-lg px-3 py-2 text-sm text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-[status=active]:bg-sidebar-primary data-[status=active]:font-medium data-[status=active]:text-sidebar-primary-foreground"
                 >
                   <s.icon className="size-4" />
-                  <span className="truncate">{s.label}</span>
+                  <span className="truncate">{t(s.label)}</span>
                 </Link>
               </li>
             ))}
@@ -75,6 +77,7 @@ function SidebarNav({ role, onNavigate }: { role: Role; onNavigate?: () => void 
 }
 
 function Sidebar({ role, me, onNavigate }: { role: Role; me: Me; onNavigate?: () => void }) {
+  const { t } = useLanguage();
   const ref = useReference();
   const o = me.official;
   const where =
@@ -90,42 +93,41 @@ function Sidebar({ role, me, onNavigate }: { role: Role; me: Me; onNavigate?: ()
         <Logo tone="light" />
       </Link>
       <div className="border-b border-sidebar-border px-5 py-3">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-saffron">{ROLE_LABEL[role]}</p>
-        <p className="mt-0.5 truncate text-sm font-medium text-white">{where}</p>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-saffron">{t(ROLE_LABEL[role])}</p>
+        <p className="mt-0.5 truncate text-sm font-medium text-white">{t(where)}</p>
       </div>
       <SidebarNav role={role} {...(onNavigate ? { onNavigate } : {})} />
       <div className="border-t border-sidebar-border p-3">
         <SignOut variant="ghost" className="w-full justify-start gap-3 text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-white">
-          <LogOut className="size-4" /> Logout
-        </SignOut>
+          <LogOut className="size-4" /> {t("Logout")}</SignOut>
       </div>
     </div>
   );
 }
 
 function Breadcrumbs({ role }: { role: Role }) {
+  const { t } = useLanguage();
   const matches = useMatches();
   const leaf = matches[matches.length - 1];
   const params = (leaf?.params ?? {}) as Record<string, string | undefined>;
   const section = params["section"];
   const current = section ? SECTIONS[role].find((s) => s.key === section)?.label : params["id"] ? "Complaint details" : undefined;
   return (
-    <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1.5 text-sm text-muted-foreground md:flex">
+    <nav aria-label={t("Breadcrumb")} className="hidden min-w-0 items-center gap-1.5 text-sm text-muted-foreground md:flex">
       <Link to="/portal/$role/$section" params={{ role, section: "overview" }} className="flex items-center gap-1.5 hover:text-foreground">
-        <Home className="size-3.5" /> {ROLE_LABEL[role]}
+        <Home className="size-3.5" /> {t(ROLE_LABEL[role])}
       </Link>
       {params["id"] && (
         <>
           <ChevronRight className="size-3.5" />
           <Link to="/portal/$role/$section" params={{ role, section: LIST_SECTION[role] }} className="hover:text-foreground">
-            Complaints
-          </Link>
+            {t("Complaints")}</Link>
         </>
       )}
       {current && (
         <>
           <ChevronRight className="size-3.5" />
-          <span className="truncate font-medium text-foreground">{current}</span>
+          <span className="truncate font-medium text-foreground">{t(current)}</span>
         </>
       )}
     </nav>
@@ -158,6 +160,7 @@ function NotificationBell({ role }: { role: Role }) {
 }
 
 export function PortalShell({ role, children }: { role: Role; children: ReactNode }) {
+  const { t } = useLanguage();
   const me = useMe();
   const { user } = useSessionUser();
   const queryClient = useQueryClient();
@@ -183,14 +186,12 @@ export function PortalShell({ role, children }: { role: Role; children: ReactNod
       <div className="grid min-h-screen place-items-center bg-background px-4">
         <div className="max-w-md rounded-xl border bg-card p-8 text-center shadow-card">
           <ShieldAlert className="mx-auto size-10 text-st-rejected" />
-          <h1 className="mt-4 text-xl font-semibold">You do not have access to this dashboard</h1>
+          <h1 className="mt-4 text-xl font-semibold">{t("You do not have access to this dashboard")}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            The {ROLE_LABEL[role]} dashboard is available only to accounts given that role by the Super Admin.
-          </p>
+            {t("The ")}{t(ROLE_LABEL[role])} {t("dashboard is available only to accounts given that role by the Super Admin.")}</p>
           <Button asChild variant="royal" className="mt-6">
             <Link to="/portal/$role/$section" params={{ role: mine, section: "overview" }}>
-              Open my {ROLE_LABEL[mine]} dashboard
-            </Link>
+              {t("Open my ")}{ROLE_LABEL[mine]} {t("dashboard")}</Link>
           </Button>
         </div>
       </div>
@@ -215,13 +216,13 @@ export function PortalShell({ role, children }: { role: Role; children: ReactNod
         </aside>
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetContent side="left" className="w-72 border-0 p-0 [&>button]:text-white">
-            <SheetTitle className="sr-only">Dashboard menu</SheetTitle>
+            <SheetTitle className="sr-only">{t("Dashboard menu")}</SheetTitle>
             <Sidebar role={role} me={me.data} onNavigate={() => setOpen(false)} />
           </SheetContent>
         </Sheet>
         <div className="min-w-0">
           <header className="no-print sticky top-0 z-30 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-b bg-card/95 px-3 py-2.5 backdrop-blur-sm sm:px-6">
-            <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
+            <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)} aria-label={t("Open menu")}>
               <Menu className="size-5" />
             </Button>
             <div className="hidden lg:block" />
@@ -229,15 +230,16 @@ export function PortalShell({ role, children }: { role: Role; children: ReactNod
               <Breadcrumbs role={role} />
               <form onSubmit={onSearch} className="relative ml-auto w-full max-w-xs">
                 <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by Grievance ID" aria-label="Search complaints by ID" className="h-9 pl-8" />
+                <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("Search by Grievance ID")} aria-label={t("Search complaints by ID")} className="h-9 pl-8" />
               </form>
             </div>
             <div className="flex items-center gap-0.5">
+              <LanguageSwitch />
               <NotificationBell role={role} />
               <ThemeToggle />
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="gap-2 px-2" aria-label="Account menu">
+                  <Button variant="ghost" className="gap-2 px-2" aria-label={t("Account menu")}>
                     {user?.image ? (
                       <img src={user.image} alt="" className="size-7 rounded-full object-cover" />
                     ) : (
@@ -256,8 +258,7 @@ export function PortalShell({ role, children }: { role: Role; children: ReactNod
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild>
                     <Link to="/portal/$role/$section" params={{ role, section: "profile" }}>
-                      <UserRound className="size-4" /> Profile
-                    </Link>
+                      <UserRound className="size-4" /> {t("Profile")}</Link>
                   </DropdownMenuItem>
                   {mine !== "citizen" && (
                     <DropdownMenuItem asChild>
@@ -283,11 +284,12 @@ export function PortalShell({ role, children }: { role: Role; children: ReactNod
 }
 
 export function PageTitle({ title, description, actions }: { title: string; description?: string | undefined; actions?: ReactNode }) {
+  const { t } = useLanguage();
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="text-xl font-semibold sm:text-2xl">{title}</h1>
-        {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
+        <h1 className="text-xl font-semibold sm:text-2xl">{t(title)}</h1>
+        {description && <p className="mt-1 text-sm text-muted-foreground">{t(description)}</p>}
       </div>
       {actions && <div className="no-print flex flex-wrap items-center gap-2">{actions}</div>}
     </div>

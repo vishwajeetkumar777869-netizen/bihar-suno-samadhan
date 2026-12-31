@@ -1,3 +1,4 @@
+import { useLanguage } from "@/lib/language";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, type ErrorComponentProps } from "@tanstack/react-router";
 import { Building2, Search } from "lucide-react";
@@ -32,11 +33,12 @@ export const Route = createFileRoute("/departments")({
 });
 
 function Departments() {
+  const { t } = useLanguage();
   const { data } = useQuery(publicDataQuery);
   const [q, setQ] = useState("");
   const needle = q.trim().toLowerCase();
   const list = (data?.departments ?? []).filter(
-    (d) => d.active && (!needle || d.name.toLowerCase().includes(needle) || d.categories.some((c) => c.toLowerCase().includes(needle))),
+    (d) => d.active && (!needle || (d.name + " " + t(d.name)).toLowerCase().includes(needle) || d.categories.some((c) => (c + " " + t(c)).toLowerCase().includes(needle))),
   );
   return (
     <SiteLayout>
@@ -46,15 +48,15 @@ function Departments() {
           <Input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search e.g. street light, ration card"
-            aria-label="Search departments"
+            placeholder={t("Search e.g. street light, ration card")}
+            aria-label={t("Search departments")}
             className="border-white/20 bg-white/95 pl-9 text-navy placeholder:text-navy/45"
           />
         </div>
       </PageHero>
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         {list.length === 0 ? (
-          <p className="py-10 text-center text-sm text-muted-foreground">No department matches “{q}”.</p>
+          <p className="py-10 text-center text-sm text-muted-foreground">{t("No department matches “")}{q}”.</p>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((d) => (
@@ -64,19 +66,19 @@ function Departments() {
                     <Building2 className="size-5" />
                   </span>
                   <div className="min-w-0">
-                    <h2 className="truncate text-base font-semibold">{d.name}</h2>
-                    <p className="truncate text-xs text-muted-foreground">{d.description}</p>
+                    <h2 className="truncate text-base font-semibold">{t(d.name)}</h2>
+                    <p className="truncate text-xs text-muted-foreground">{t(d.description)}</p>
                   </div>
                 </div>
                 <ul className="mt-4 flex flex-wrap gap-1.5">
                   {d.categories.map((c) => (
                     <li key={c} className="rounded-full bg-secondary px-2.5 py-1 text-xs text-secondary-foreground">
-                      {c}
+                      {t(c)}
                     </li>
                   ))}
                 </ul>
                 <p className="mt-4 border-t pt-3 text-xs text-muted-foreground">
-                  Resolution time: <span className="font-semibold text-foreground">{d.sla_days} days</span>
+                  {t("Resolution time: ")}<span className="font-semibold text-foreground">{d.sla_days} {t("days")}</span>
                 </p>
               </article>
             ))}

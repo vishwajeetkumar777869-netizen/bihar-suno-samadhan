@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep UI language in the shared LanguageProvider and translation catalogue; translate display labels only, never stored values, role keys or user-entered content. This preserves complaint workflows across languages.
